@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" data-accent="indigo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelnori Docs Lite — Free MIT HTML5 & Tailwind CSS v4 Documentation Starter</title>
+  <meta name="description" content="Free MIT documentation starter by Kelnori UI: HTML5 + Tailwind CSS v4 tokens, Cmd+K search, API playground, dark/light and 4 accent themes." />
+  <style>
+    :root {
+      --bg: #ffffff; --bg-subtle: #f8fafc; --fg: #0f172a; --fg-muted: #475569;
+      --border: #e2e8f0; --code-bg: #0b1120; --accent: #4f46e5; --accent-soft: rgba(79,70,229,0.1);
+    }
+    html.dark {
+      --bg: #070b14; --bg-subtle: #0d1322; --fg: #f8fafc; --fg-muted: #94a3b8;
+      --border: rgba(148,163,184,0.16); --code-bg: #050811; --accent: #6366f1; --accent-soft: rgba(99,102,241,0.14);
+    }
+    html[data-accent="emerald"] { --accent: #10b981; --accent-soft: rgba(16,185,129,0.14); }
+    html[data-accent="amber"] { --accent: #f59e0b; --accent-soft: rgba(245,158,11,0.14); }
+    html[data-accent="rose"] { --accent: #f43f5e; --accent-soft: rgba(244,63,94,0.14); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.6; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    header { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--border); background: var(--bg); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+    .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-family: monospace; }
+    .controls { display: flex; align-items: center; gap: 8px; }
+    button { cursor: pointer; border: 1px solid var(--border); background: var(--bg-subtle); color: var(--fg); border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 600; }
+    button.primary { background: var(--accent); color: #fff; border-color: transparent; }
+    .swatch { width: 16px; height: 16px; border-radius: 999px; padding: 0; border: 2px solid transparent; }
+    .layout { max-width: 1160px; margin: 0 auto; padding: 32px 24px; display: grid; grid-template-columns: 220px 1fr; gap: 32px; }
+    @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
+    aside a { display: block; padding: 7px 10px; border-radius: 8px; color: var(--fg-muted); text-decoration: none; font-size: 13px; margin-bottom: 4px; }
+    aside a:hover { background: var(--accent-soft); color: var(--accent); }
+    .card { border: 1px solid var(--border); background: var(--bg-subtle); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+    h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    h2 { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+    p { color: var(--fg-muted); font-size: 14px; margin-bottom: 12px; }
+    pre { background: var(--code-bg); color: #e2e8f0; padding: 16px; border-radius: 12px; overflow-x: auto; font-size: 13px; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+    .tabs button.active { background: var(--accent); color: #fff; border-color: transparent; }
+    input { width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--fg); font-family: monospace; font-size: 13px; margin-bottom: 10px; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(2,6,23,0.7); display: none; align-items: flex-start; justify-content: center; padding-top: 10vh; z-index: 50; }
+    .modal-bg.open { display: flex; }
+    .modal { width: 92%; max-width: 540px; background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+    footer { max-width: 1160px; margin: 0 auto; padding: 24px; border-top: 1px solid var(--border); font-size: 12px; color: var(--fg-muted); }
+    .cta { max-width: 1160px; margin: 0 auto 24px; padding: 18px 24px; border: 1px solid var(--border); border-radius: 16px; background: var(--accent-soft); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .cta p { margin: 0; color: var(--fg); }
+    .cta a { display: inline-block; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; text-decoration: none; border: 1px solid var(--border); color: var(--fg); margin-left: 6px; }
+    .cta a.primary { background: var(--accent); color: #fff; border-color: transparent; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Kelnori Docs <span class="badge">Lite · MIT</span></div>
+    <div class="controls">
+      <button id="openSearch">Search (⌘K)</button>
+      <button class="swatch" style="background:#6366f1" data-set-accent="indigo" aria-label="Indigo"></button>
+      <button class="swatch" style="background:#10b981" data-set-accent="emerald" aria-label="Emerald"></button>
+      <button class="swatch" style="background:#f59e0b" data-set-accent="amber" aria-label="Amber"></button>
+      <button class="swatch" style="background:#f43f5e" data-set-accent="rose" aria-label="Rose"></button>
+      <button id="toggleTheme">Light / Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <a href="#quickstart">Quickstart</a>
+      <a href="#playground">Live API Playground</a>
+      <a href="#changelog">Changelog</a>
+    </aside>
+    <main>
+      <section id="quickstart" class="card">
+        <h1>Zero-Build Developer Docs</h1>
+        <p>Free MIT documentation starter from Kelnori Docs by Kelnori UI. Zero build step: works directly from file:// or any static host.</p>
+        <div class="tabs" id="installTabs">
+          <button class="active" data-cmd="npm install @kelnori/sdk">npm</button>
+          <button data-cmd="pnpm add @kelnori/sdk">pnpm</button>
+          <button data-cmd="bun add @kelnori/sdk">bun</button>
+          <button data-cmd="yarn add @kelnori/sdk">yarn</button>
+        </div>
+        <pre id="installOut">$ npm install @kelnori/sdk</pre>
+      </section>
+
+      <section id="playground" class="card">
+        <h2>Interactive API Playground — POST /v2/completions</h2>
+        <p>Edit the prompt parameter below and fire a simulated edge completion request.</p>
+        <input id="promptInput" value="Summarize edge prompt caching benefits in 1 sentence." />
+        <button class="primary" id="runApi">Send Test Request</button>
+        <pre id="apiOut" style="margin-top:12px">// Click "Send Test Request" to inspect the JSON response</pre>
+      </section>
+
+      <section id="changelog" class="card">
+        <h2>Changelog</h2>
+        <p><strong>v2.4.0 (Dec 2026)</strong> — Edge Semantic Prompt Caching, Live API Playground, and 9.4 kB edge SDK.</p>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-bg" id="searchModal">
+    <div class="modal">
+      <input id="searchInput" placeholder="Search Quickstart, Playground, Changelog..." />
+      <div id="searchResults" style="font-size:13px;color:var(--fg-muted)"></div>
+    </div>
+  </div>
+
+  <section class="cta">
+    <p><strong>Kelnori Docs Lite (MIT)</strong> — need the full Next.js 15 + Tailwind CSS v4 kit with API reference, SDK versions, status &amp; integrations?</p>
+    <div>
+      <a href="https://kelnori-docs.pages.dev/" target="_blank" rel="noreferrer">Live Pro Demo</a>
+      <a class="primary" href="https://whop.com/checkout/plan_b5HyLq7c0vJEZ" target="_blank" rel="noreferrer">Get Kelnori Docs Pro — $49</a>
+      <a href="https://whop.com/kelnori-ui/kelnori-all-access-bundle/" target="_blank" rel="noreferrer">All-Access Bundle — $89</a>
+    </div>
+  </section>
+
+  <footer>Kelnori Docs Lite · MIT License · by <a href="https://kelnori-ui.pages.dev/" style="color:var(--accent)">Kelnori UI</a></footer>
+
+  <script>
+    const root = document.documentElement;
+    document.getElementById("toggleTheme").onclick = () => root.classList.toggle("dark");
+    document.querySelectorAll("[data-set-accent]").forEach(btn => {
+      btn.onclick = () => root.setAttribute("data-accent", btn.getAttribute("data-set-accent"));
+    });
+    document.querySelectorAll("#installTabs button").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("#installTabs button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("installOut").textContent = "$ " + btn.getAttribute("data-cmd");
+      };
+    });
+    document.getElementById("runApi").onclick = () => {
+      const prompt = document.getElementById("promptInput").value;
+      const out = {
+        status: "200 OK",
+        latency_ms: 138,
+        id: "cmpl_01JKN94X7Q2W8M3B",
+        model: "kelnori-pro-2.4",
+        prompt_echo: prompt,
+        cache_status: "HIT_EDGE_IAD",
+        output: "Edge prompt caching cuts TTFT by up to 74% across repeated system contexts."
+      };
+      document.getElementById("apiOut").textContent = JSON.stringify(out, null, 2);
+    };
+    const modal = document.getElementById("searchModal");
+    const openModal = () => { modal.classList.add("open"); document.getElementById("searchInput").focus(); };
+    document.getElementById("openSearch").onclick = openModal;
+    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("open"); };
+    window.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openModal(); }
+      if (e.key === "Escape") modal.classList.remove("open");
+    });
+    const items = [
+      { title: "Quickstart Hub", href: "#quickstart" },
+      { title: "POST /v2/completions Playground", href: "#playground" },
+      { title: "Changelog v2.4.0", href: "#changelog" }
+    ];
+    const renderSearch = (q) => {
+      const hits = items.filter(i => i.title.toLowerCase().includes(q.toLowerCase()));
+      document.getElementById("searchResults").innerHTML = hits.map(h =>
+        '<a href="' + h.href + '" style="display:block;padding:8px;color:inherit;text-decoration:none" onclick="document.getElementById(\'searchModal\').classList.remove(\'open\')">' + h.title + '</a>'
+      ).join("") || "No matches";
+    };
+    renderSearch("");
+    document.getElementById("searchInput").oninput = (e) => renderSearch(e.target.value);
+  </script>
+</body>
+</html>
