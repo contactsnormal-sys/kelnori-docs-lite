@@ -1,0 +1,23 @@
+/* Kelnori Docs Lite — Tailwind CSS v4 Semantic Tokens (MIT License) */
+:root, [data-theme="dark"] {
+  --bg: #07090f;
+  --bg-elevated: #0d111c;
+  --bg-card: rgba(15, 20, 34, 0.72);
+  --fg: #f3f6fc;
+  --fg-muted: #94a3b8;
+  --border: rgba(255, 255, 255, 0.09);
+}
+
+[data-theme="light"] {
+  --bg: #f8fafc;
+  --bg-elevated: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.88);
+  --fg: #0f172a;
+  --fg-muted: #475569;
+  --border: rgba(15, 23, 42, 0.09);
+}
+
+:root, [data-accent="indigo"] { --accent: #6366f1; --accent-soft: rgba(99, 102, 241, 0.14); --accent-fg: #ffffff; }
+[data-accent="emerald"] { --accent: #10b981; --accent-soft: rgba(16, 185, 129, 0.14); --accent-fg: #041b13; }
+[data-accent="violet"] { --accent: #8b5cf6; --accent-soft: rgba(139, 92, 246, 0.15); --accent-fg: #ffffff; }
+[data-accent="amber"] { --accent: #f59e0b; --accent-soft: rgba(245, 158, 11, 0.15); --accent-fg: #1c1303; }
